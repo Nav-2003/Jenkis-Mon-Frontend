@@ -1,0 +1,245 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #080b10;
+    color: #e6edf3;
+  }
+
+  button {
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  input,
+  textarea {
+    font-family: inherit;
+  }
+
+  ::selection {
+    background: rgba(249, 115, 22, 0.35);
+    color: #fff;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+}
+
+@layer components {
+  .app-shell {
+    @apply relative min-h-screen bg-[#080b10] text-[#e6edf3];
+  }
+
+  .app-shell::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(249, 115, 22, 0.18), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 0%, rgba(34, 211, 238, 0.08), transparent),
+      radial-gradient(ellipse 50% 30% at 0% 100%, rgba(211, 56, 51, 0.12), transparent),
+      radial-gradient(ellipse 55% 40% at 20% 30%, rgba(249, 115, 22, 0.1), transparent),
+      radial-gradient(ellipse 50% 35% at 85% 75%, rgba(34, 211, 238, 0.07), transparent);
+    background-size: 160% 160%;
+    background-position: 50% 0%, 100% 0%, 0% 100%, 20% 30%, 85% 75%;
+    animation: meshDrift 22s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .app-shell::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 72px 72px;
+    opacity: 0.22;
+    mask-image: radial-gradient(circle at 50% 20%, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0.25) 55%, rgba(0, 0, 0, 0));
+    animation: gridFloat 14s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .app-shell > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .glass-card {
+    @apply rounded-2xl border border-white/[0.08] bg-surface-raised/80 shadow-card backdrop-blur-xl;
+  }
+
+  .glass-card-interactive {
+    @apply glass-card transition-all duration-300 ease-out;
+  }
+
+  .glass-card-interactive:hover {
+    @apply border-accent/30 shadow-card-hover -translate-y-0.5;
+  }
+
+  .page-enter {
+    @apply animate-slide-up;
+  }
+
+  .page-container {
+    @apply mx-auto w-full max-w-xl px-1;
+  }
+
+  .page-container-wide {
+    @apply mx-auto w-full max-w-3xl px-1;
+  }
+
+  .page-title {
+    @apply text-2xl font-semibold tracking-tight text-white;
+  }
+
+  .page-subtitle {
+    @apply mt-1 text-sm text-white/50;
+  }
+
+  .label-field {
+    @apply mb-1.5 block text-xs font-medium uppercase tracking-wider text-white/45;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3.5 text-[#e6edf3] placeholder:text-white/30 transition-all duration-200;
+  }
+
+  .input-field:hover {
+    @apply border-white/20 bg-black/40;
+  }
+
+  .input-field:focus {
+    @apply border-accent/50 bg-black/50 outline-none ring-2 ring-accent/20;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-accent to-orange-500 px-5 py-3.5 text-sm font-semibold text-white shadow-glow transition-all duration-200;
+  }
+
+  .btn-primary:hover {
+    @apply from-accent-hover to-orange-400 -translate-y-px shadow-[0_0_32px_-6px_rgba(249,115,22,0.5)];
+  }
+
+  .btn-primary:active {
+    @apply translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/[0.12] bg-white/[0.04] px-5 py-3.5 text-sm font-medium text-white/90 transition-all duration-200;
+  }
+
+  .btn-secondary:hover {
+    @apply border-white/25 bg-white/[0.08] -translate-y-px;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm text-white/50 transition-colors duration-200;
+  }
+
+  .btn-ghost:hover {
+    @apply bg-white/5 text-white;
+  }
+
+  .action-card {
+    @apply glass-card-interactive relative flex w-full max-w-md items-center gap-4 overflow-hidden p-6 text-left;
+  }
+
+  .action-card-icon {
+    @apply flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-accent-muted text-accent transition-transform duration-300 group-hover:scale-110;
+  }
+
+  .log-terminal {
+    @apply glass-card overflow-hidden font-mono text-sm leading-relaxed;
+  }
+
+  .log-line-fail {
+    @apply flex items-center gap-2 text-red-400;
+  }
+
+  .log-line-success {
+    @apply flex items-center gap-2 text-emerald-400;
+  }
+
+  .live-indicator {
+    @apply inline-flex items-center gap-2 text-cyan-400/90;
+  }
+
+  .live-indicator::before {
+    content: '';
+    @apply h-2 w-2 rounded-full bg-cyan-400 animate-pulse-dot;
+    box-shadow: 0 0 8px rgba(34, 211, 238, 0.6);
+  }
+}
+
+@keyframes meshDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: saturate(1) brightness(1);
+    background-position: 50% 0%, 100% 0%, 0% 100%, 20% 30%, 85% 75%;
+  }
+  50% {
+    transform: translate3d(-1.5%, 1.2%, 0) scale(1.02);
+    filter: saturate(1.15) brightness(1.02);
+    background-position: 55% 8%, 92% 10%, 6% 92%, 28% 22%, 78% 82%;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: saturate(1) brightness(1);
+    background-position: 50% 0%, 100% 0%, 0% 100%, 20% 30%, 85% 75%;
+  }
+}
+
+@keyframes gridFloat {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.18;
+  }
+  50% {
+    transform: translate3d(0.8%, -0.6%, 0);
+    opacity: 0.26;
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.18;
+  }
+}
